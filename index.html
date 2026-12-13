@@ -3,291 +3,324 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SAURAYI DATA & EARN</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --bg:#f3f6f4;
-  --card:#ffffff;
-  --text:#123b30;
-  --muted:#718078;
-  --green:#075b43;
-  --gold:#d8b34a;
-  --border:#e5ebe7;
-}
-body.dark {
-  --bg:#101b18;
-  --card:#1c2b25;
-  --text:#f2f7f3;
-  --muted:#aab9b0;
-  --green:#167b59;
-  --gold:#e4c15c;
-  --border:#34453c;
-}
+:root{--bg:#f2f6f3;--card:#fff;--text:#123b30;--muted:#718078;--green:#075b43;--gold:#d8b34a;--border:#e2eae4}
+body.dark{--bg:#101b18;--card:#1c2b25;--text:#f2f7f3;--muted:#aab9b0;--green:#167b59;--gold:#e4c15c;--border:#34453c}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.25s;
-}
-header{
- background:#073b30;color:white;padding:22px 18px;
- border-radius:0 0 25px 25px;
-}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px}
-.logo span{color:#e5c15b}
-.small{font-size:12px;color:#d4e4dc}
-.greeting{margin-top:25px;font-size:14px;color:#d4e4dc}
-.balance{
- margin-top:18px;background:linear-gradient(120deg,#d8b34a,#f2d982);
- color:#153a2d;padding:20px;border-radius:17px;
-}
-.balance small{font-size:12px}
-.amount{font-size:30px;font-weight:bold;margin:10px 0}
-.container{padding:18px;max-width:650px;margin:auto}
-.section-title{font-size:17px;font-weight:bold;margin:24px 0 13px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{background:#073b30;color:white;padding:22px 18px;border-radius:0 0 24px 24px}
+.brand{font-size:20px;font-weight:900}
+.brand span{color:#e5c15b}
+.container{max-width:600px;margin:auto;padding:18px 16px 100px}
+.card{background:var(--card);padding:18px;border-radius:16px;border:1px solid var(--border);margin-bottom:14px}
+h2,h3{margin-top:0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+input{width:100%;padding:14px;margin:7px 0 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+label{font-size:13px;font-weight:bold}
+.primary{background:var(--green);color:white;padding:14px;border-radius:10px;font-weight:bold;width:100%}
+.gold{background:var(--gold);color:#173b30;padding:12px;border-radius:10px;font-weight:bold}
+.outline{background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:10px}
+.link{background:none;color:var(--green);padding:8px;font-weight:bold}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{
- background:var(--card);padding:17px;border-radius:15px;
- border:1px solid var(--border);
-}
-.service-icon{font-size:27px}
-.card h3{font-size:14px;margin:10px 0 5px}
-.card p{font-size:11px;color:var(--muted);margin:0}
-button{
- border:0;border-radius:10px;padding:12px 15px;
- background:var(--green);color:white;font-weight:bold;
- cursor:pointer;
-}
-.gold{background:var(--gold);color:#173b30}
-.outline{background:transparent;border:1px solid var(--border);color:var(--text)}
-.full{width:100%;margin-top:12px}
-.page{display:none}
-.page.active{display:block}
-input,select{
- width:100%;padding:14px;margin:8px 0;
- border:1px solid var(--border);border-radius:10px;
- background:var(--card);color:var(--text);font-size:14px;
-}
-.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.network{
- background:var(--card);border:1px solid var(--border);
- padding:13px 3px;text-align:center;border-radius:12px;
- color:var(--text);font-size:12px;
-}
-.network.selected{border:2px solid var(--gold)}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:var(--card);border-top:1px solid var(--border);
- padding:10px 2px calc(10px + env(safe-area-inset-bottom));
- z-index:5;
-}
-.nav button{
- background:transparent;color:var(--muted);
- padding:6px 3px;font-size:10px;flex:1;
-}
-.nav button.active{color:var(--green);font-weight:bold}
-.content-space{padding-bottom:90px}
-.item{
- background:var(--card);padding:15px;border-radius:12px;
- margin:10px 0;border:1px solid var(--border);
-}
-.muted{color:var(--muted);font-size:12px}
-.notice{
- background:var(--card);border:1px solid var(--border);
- border-radius:12px;padding:14px;font-size:12px;
- line-height:1.6;color:var(--muted);
-}
+.service{background:var(--card);border:1px solid var(--border);padding:18px 10px;border-radius:14px;text-align:center;color:var(--text)}
+.service b{display:block;margin-top:9px;font-size:14px}
+.icon{font-size:27px}
+.balance{background:linear-gradient(120deg,#d8b34a,#f2d982);padding:20px;border-radius:16px;color:#173b30;margin-top:18px}
+.balance strong{display:block;font-size:29px;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:none;color:var(--muted);font-size:11px;padding:5px}
+nav button span{display:block;font-size:20px;margin-bottom:4px}
+.notice{padding:12px;background:var(--bg);border-radius:10px;font-size:12px;line-height:1.6;color:var(--muted)}
 </style>
 </head>
 <body>
+
 <header>
- <div class="top">
-  <div class="logo">SAURAYI <span>DATA & EARN</span></div>
-  <button class="gold" onclick="toggleTheme()">☀️ / 🌙</button>
- </div>
- <div class="greeting">Welcome to your account</div>
- <h2 style="margin:7px 0">Hello, Customer 👋</h2>
- <div class="balance">
-  <small>WALLET BALANCE</small>
-  <div class="amount">₦0.00</div>
-  <small>Available balance</small>
- </div>
+ <div class="brand">SAURAYI <span>DATA & EARN</span></div>
+ <p style="font-size:12px;color:#d7e9df">Your trusted data and airtime platform</p>
 </header>
 
-<div class="container content-space">
+<main class="container">
 
-<section id="home" class="page active">
- <div class="section-title">Our Services</div>
- <div class="grid">
-  <div class="card" onclick="showPage('data')">
-   <div class="service-icon">📶</div>
-   <h3>Buy Data</h3><p>Affordable data bundles</p>
-  </div>
-  <div class="card" onclick="showPage('airtime')">
-   <div class="service-icon">📱</div>
-   <h3>Buy Airtime</h3><p>Instant airtime top-up</p>
-  </div>
-  <div class="card" onclick="showPage('wallet')">
-   <div class="service-icon">👛</div>
-   <h3>My Wallet</h3><p>Manage your balance</p>
-  </div>
-  <div class="card" onclick="showPage('earn')">
-   <div class="service-icon">💰</div>
-   <h3>Earn Money</h3><p>Invite friends and earn</p>
-  </div>
+<!-- AUTHENTICATION -->
+<section id="auth">
+ <div class="card">
+  <h2 id="authTitle">Welcome Back 👋</h2>
+  <p class="muted" id="authDescription">Login to your account.</p>
+
+  <form id="authForm">
+   <div id="nameField" class="hidden">
+    <label>Full Name</label>
+    <input id="fullName" placeholder="Your full name">
+   </div>
+   <div id="phoneField" class="hidden">
+    <label>Phone Number</label>
+    <input id="phone" type="tel" placeholder="08012345678">
+   </div>
+   <div id="addressField" class="hidden">
+    <label>Home Address</label>
+    <input id="address" placeholder="Your address">
+   </div>
+   <div id="referralField" class="hidden">
+    <label>Referral Code (Optional)</label>
+    <input id="referral" placeholder="Enter referral code">
+   </div>
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="example@email.com" required>
+   <label>Password</label>
+   <input id="password" type="password" placeholder="Enter password" required minlength="6">
+   <button class="primary" id="authButton" type="submit">Login</button>
+  </form>
+  <button class="link" id="forgotButton">Forgot Password?</button>
+  <p class="muted" style="text-align:center" id="switchText">Don't have an account?</p>
+  <button class="outline" style="width:100%" id="switchButton">Create Account</button>
+  <p class="muted" id="authMessage"></p>
  </div>
- <div class="section-title">Quick Information</div>
- <div class="notice">
-  Welcome to SAURAYI DATA & EARN. Enjoy a simple and convenient
-  platform for data and airtime services.
- </div>
- <div class="section-title">Recent Transactions</div>
- <div class="item muted">No transactions yet.</div>
+ <div class="notice">Your account is protected by Supabase authentication. Never share your password with anyone.</div>
 </section>
 
-<section id="data" class="page">
- <div class="section-title">📶 Buy Data</div>
- <p class="muted">Choose your mobile network.</p>
- <div class="networks">
-  <button class="network selected" onclick="network(this,'MTN')">🟡<br>MTN</button>
-  <button class="network" onclick="network(this,'Airtel')">🔴<br>Airtel</button>
-  <button class="network" onclick="network(this,'Glo')">🟢<br>Glo</button>
-  <button class="network" onclick="network(this,'9mobile')">🟩<br>9mobile</button>
- </div>
- <div class="section-title">Data Details</div>
- <input id="dataPhone" type="tel" placeholder="Phone number">
- <select id="dataPlan">
-  <option value="">Select data plan</option>
-  <option>500MB</option><option>1GB</option>
-  <option>2GB</option><option>3GB</option>
-  <option>5GB</option><option>10GB</option>
- </select>
- <button class="full" onclick="notReady()">Continue</button>
- <p class="muted">Live purchases will be enabled after supplier API and payment integration.</p>
-</section>
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+ <h2 id="welcome">Hello, Customer 👋</h2>
+ <p class="muted">Welcome to your dashboard.</p>
 
-<section id="airtime" class="page">
- <div class="section-title">📱 Buy Airtime</div>
- <p class="muted">Select your network.</p>
- <select id="airNetwork">
-  <option>MTN</option><option>Airtel</option>
-  <option>Glo</option><option>9mobile</option>
- </select>
- <input id="airPhone" type="tel" placeholder="Phone number">
- <input id="airAmount" type="number" placeholder="Amount in Naira">
- <button class="full" onclick="notReady()">Continue</button>
- <p class="muted">Real airtime purchases require a connected VTU supplier.</p>
-</section>
-
-<section id="wallet" class="page">
- <div class="section-title">👛 My Wallet</div>
  <div class="balance">
-  <small>AVAILABLE BALANCE</small>
-  <div class="amount">₦0.00</div>
+  <small>WALLET BALANCE</small>
+  <strong id="balance">₦0.00</strong>
+  <small>Available balance</small>
  </div>
- <div class="item">
-  <h3>Fund Wallet</h3>
-  <p class="muted">Wallet funding will be available after payment gateway integration.</p>
-  <button class="full" onclick="notReady()">Fund Wallet</button>
+
+ <h3 style="margin-top:25px">Our Services</h3>
+ <div class="grid">
+  <button class="service" onclick="serviceMessage('Data purchase')"><span class="icon">📶</span><b>Buy Data</b></button>
+  <button class="service" onclick="serviceMessage('Airtime purchase')"><span class="icon">📱</span><b>Buy Airtime</b></button>
+  <button class="service" onclick="serviceMessage('Wallet funding')"><span class="icon">👛</span><b>My Wallet</b></button>
+  <button class="service" onclick="showPage('earn')"><span class="icon">💰</span><b>Earn Money</b></button>
+  <button class="service" onclick="showPage('transactions')"><span class="icon">📋</span><b>Transactions</b></button>
+  <button class="service" onclick="showPage('profile')"><span class="icon">👤</span><b>My Profile</b></button>
  </div>
-</section>
-
-<section id="earn" class="page">
- <div class="section-title">💰 Earn Money</div>
- <div class="item">
-  <h3>Referral Programme</h3>
-  <p class="muted">Invite friends to join SAURAYI DATA & EARN.</p>
-  <h2>My Referral Code</h2>
-  <p class="muted">Your personal referral code will appear after registration.</p>
-  <button class="full" onclick="notReady()">My Referrals</button>
- </div>
-</section>
-
-<section id="transactions" class="page">
- <div class="section-title">📋 Transactions</div>
- <div class="item muted">Your transaction history will appear here.</div>
-</section>
-
-<section id="profile" class="page">
- <div class="section-title">👤 My Profile</div>
- <div class="item">
-  <h3>Customer Profile</h3>
-  <p class="muted">Your account information will appear here after registration.</p>
+ <h3 style="margin-top:25px">Account Information</h3>
+ <div class="card">
+  <p class="muted">Account status</p>
+  <b>Registered Customer</b>
+  <p class="muted">Enjoy our data and airtime services.</p>
  </div>
 </section>
 
-<section id="settings" class="page">
- <div class="section-title">⚙️ Settings</div>
- <div class="item">
+<section id="earn" class="hidden">
+ <div class="card">
+  <h2>💰 Earn Money</h2>
+  <p class="muted">Invite friends using your personal referral code.</p>
+  <h3 id="myReferral">Loading referral code...</h3>
+  <button class="primary" onclick="copyReferral()">Copy Referral Code</button>
+ </div>
+</section>
+
+<section id="transactions" class="hidden">
+ <div class="card">
+  <h2>📋 Transactions</h2>
+  <p class="muted">Your transaction history.</p>
+  <div id="transactionList">No transactions yet.</div>
+ </div>
+</section>
+
+<section id="profile" class="hidden">
+ <div class="card">
+  <h2>👤 My Profile</h2>
+  <p id="profileName"></p>
+  <p id="profileEmail" class="muted"></p>
+  <p id="profilePhone" class="muted"></p>
+  <p id="profileAddress" class="muted"></p>
+ </div>
+</section>
+
+<section id="settings" class="hidden">
+ <div class="card">
+  <h2>⚙️ Settings</h2>
   <h3>Appearance</h3>
   <p class="muted">Choose your preferred theme.</p>
-  <button onclick="setTheme('light')">☀️ Light Mode</button>
-  <button onclick="setTheme('dark')">🌙 Dark Mode</button>
+  <button class="gold" onclick="setTheme('light')">☀️ Light Mode</button>
+  <button class="outline" onclick="setTheme('dark')">🌙 Dark Mode</button>
   <button class="outline" onclick="setTheme('system')">📱 System Default</button>
  </div>
- <div class="item">
-  <h3>About</h3>
-  <p class="muted">SAURAYI DATA & EARN</p>
-  <p class="muted">Your trusted data and airtime platform.</p>
+ <div class="card">
+  <h3>Account</h3>
+  <button class="outline" style="width:100%" onclick="logout()">Logout</button>
  </div>
+ <div class="notice">SAURAYI DATA & EARN. Your trusted data and airtime platform.</div>
 </section>
 
-</div>
+</main>
 
-<nav class="nav">
- <button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
- <button onclick="showPage('data',this)">📶<br>Data</button>
- <button onclick="showPage('airtime',this)">📱<br>Airtime</button>
- <button onclick="showPage('transactions',this)">📋<br>History</button>
- <button onclick="showPage('profile',this)">👤<br>Profile</button>
- <button onclick="showPage('settings',this)">⚙️<br>Settings</button>
+<nav id="navigation" class="hidden">
+ <button onclick="showPage('dashboard')"><span>🏠</span>Home</button>
+ <button onclick="serviceMessage('Data purchase')"><span>📶</span>Data</button>
+ <button onclick="serviceMessage('Airtime purchase')"><span>📱</span>Airtime</button>
+ <button onclick="showPage('transactions')"><span>📋</span>History</button>
+ <button onclick="showPage('settings')"><span>⚙️</span>Settings</button>
 </nav>
 
 <script>
-let currentNetwork = 'MTN';
+const SUPABASE_URL = "https://wjxfdcduxndijpxpldcj.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
 
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(btn) btn.classList.add('active');
- else {
-  document.querySelectorAll('.nav button').forEach(b=>{
-   if(b.textContent.includes('Home') && id==='home') b.classList.add('active');
-  });
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let mode = "login";
+let currentUser = null;
+
+function message(text){
+ document.getElementById("authMessage").textContent=text;
+}
+
+function setMode(value){
+ mode=value;
+ const signup=value==="signup";
+ document.getElementById("authTitle").textContent=signup?"Create Your Account":"Welcome Back 👋";
+ document.getElementById("authDescription").textContent=signup?"Join SAURAYI DATA & EARN.":"Login to your account.";
+ ["nameField","phoneField","addressField","referralField"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",!signup);
+ });
+ document.getElementById("authButton").textContent=signup?"Create Account":"Login";
+ document.getElementById("switchText").textContent=signup?"Already have an account?":"Don't have an account?";
+ document.getElementById("switchButton").textContent=signup?"Login":"Create Account";
+ document.getElementById("forgotButton").classList.toggle("hidden",signup);
+ message("");
+}
+
+document.getElementById("switchButton").onclick=()=>{
+ setMode(mode==="login"?"signup":"login");
+};
+
+document.getElementById("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const button=document.getElementById("authButton");
+ button.disabled=true;
+ button.textContent="Please wait...";
+ message("");
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ try{
+  if(mode==="signup"){
+   const fullName=document.getElementById("fullName").value.trim();
+   const phone=document.getElementById("phone").value.trim();
+   const address=document.getElementById("address").value.trim();
+   const referral=document.getElementById("referral").value.trim();
+
+   if(!fullName||!phone||!address) throw new Error("Please complete all required fields.");
+
+   const {data,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{
+     full_name:fullName,
+     phone:phone,
+     address:address,
+     referral_code:referral
+    }}
+   });
+   if(error) throw error;
+
+   if(data.session){
+    await loadDashboard(data.session.user);
+   }else{
+    message("Registration successful! Please check your email to confirm your account, then login.");
+   }
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await loadDashboard(data.user);
+  }
+ }catch(error){
+  message(error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent=mode==="signup"?"Create Account":"Login";
  }
+};
+
+document.getElementById("forgotButton").onclick=async()=>{
+ const email=document.getElementById("email").value.trim();
+ if(!email){message("Enter your email address first.");return;}
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
+ });
+ message(error?error.message:"Password reset instructions sent. Check your email.");
+};
+
+async function loadDashboard(user){
+ currentUser=user;
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("navigation").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Hello, "+(user.user_metadata.full_name||"Customer")+" 👋";
+
+ const {data:profile}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ const {data:wallet}=await db.from("wallets").select("balance").eq("user_id",user.id).maybeSingle();
+
+ document.getElementById("balance").textContent="₦"+Number(wallet?.balance||0).toLocaleString("en-NG",{minimumFractionDigits:2});
+ document.getElementById("myReferral").textContent=profile?.referral_code||"Referral code unavailable";
+ document.getElementById("profileName").textContent="Name: "+(profile?.full_name||user.user_metadata.full_name||"");
+ document.getElementById("profileEmail").textContent="Email: "+user.email;
+ document.getElementById("profilePhone").textContent="Phone: "+(profile?.phone||"Not added");
+ document.getElementById("profileAddress").textContent="Address: "+(profile?.address||"Not added");
+
+ showPage("dashboard");
+}
+
+function showPage(id){
+ ["dashboard","earn","transactions","profile","settings"].forEach(page=>{
+  document.getElementById(page).classList.toggle("hidden",page!==id);
+ });
  window.scrollTo(0,0);
 }
 
-function network(btn,name){
- currentNetwork=name;
- document.querySelectorAll('.network').forEach(n=>n.classList.remove('selected'));
- btn.classList.add('selected');
+function serviceMessage(name){
+ alert(name+" will be activated after secure payment and VTU supplier integration.");
 }
 
-function setTheme(theme){
- if(theme==='system'){
-  document.body.classList.toggle('dark',window.matchMedia('(prefers-color-scheme: dark)').matches);
-  localStorage.removeItem('saurayiTheme');
- }else{
-  document.body.classList.toggle('dark',theme==='dark');
-  localStorage.setItem('saurayiTheme',theme);
+function copyReferral(){
+ const code=document.getElementById("myReferral").textContent;
+ if(code&&code!=="Referral code unavailable"){
+  navigator.clipboard.writeText(code).then(()=>alert("Referral code copied!")).catch(()=>alert("Please copy: "+code));
  }
 }
 
-function toggleTheme(){
- setTheme(document.body.classList.contains('dark')?'light':'dark');
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("navigation").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ showPage("dashboard");
 }
 
-function notReady(){
- alert('This service is not active yet. Payment and supplier integration are required before live transactions.');
+function setTheme(theme){
+ if(theme==="system"){
+  localStorage.removeItem("saurayiTheme");
+  document.body.classList.toggle("dark",matchMedia("(prefers-color-scheme: dark)").matches);
+ }else{
+  localStorage.setItem("saurayiTheme",theme);
+  document.body.classList.toggle("dark",theme==="dark");
+ }
 }
+setTheme(localStorage.getItem("saurayiTheme")||"system");
 
-const savedTheme=localStorage.getItem('saurayiTheme');
-if(savedTheme) setTheme(savedTheme);
-else setTheme('system');
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session&&!currentUser){
+  setTimeout(()=>loadDashboard(session.user),0);
+ }
+});
+
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session) await loadDashboard(session.user);
+})();
 </script>
 </body>
 </html>
