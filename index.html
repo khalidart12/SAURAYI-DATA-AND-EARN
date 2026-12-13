@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAURAYI DATA & EARN</title>
+<style>
+:root {
+  --bg:#f3f6f4;
+  --card:#ffffff;
+  --text:#123b30;
+  --muted:#718078;
+  --green:#075b43;
+  --gold:#d8b34a;
+  --border:#e5ebe7;
+}
+body.dark {
+  --bg:#101b18;
+  --card:#1c2b25;
+  --text:#f2f7f3;
+  --muted:#aab9b0;
+  --green:#167b59;
+  --gold:#e4c15c;
+  --border:#34453c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;transition:.25s;
+}
+header{
+ background:#073b30;color:white;padding:22px 18px;
+ border-radius:0 0 25px 25px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:#e5c15b}
+.small{font-size:12px;color:#d4e4dc}
+.greeting{margin-top:25px;font-size:14px;color:#d4e4dc}
+.balance{
+ margin-top:18px;background:linear-gradient(120deg,#d8b34a,#f2d982);
+ color:#153a2d;padding:20px;border-radius:17px;
+}
+.balance small{font-size:12px}
+.amount{font-size:30px;font-weight:bold;margin:10px 0}
+.container{padding:18px;max-width:650px;margin:auto}
+.section-title{font-size:17px;font-weight:bold;margin:24px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{
+ background:var(--card);padding:17px;border-radius:15px;
+ border:1px solid var(--border);
+}
+.service-icon{font-size:27px}
+.card h3{font-size:14px;margin:10px 0 5px}
+.card p{font-size:11px;color:var(--muted);margin:0}
+button{
+ border:0;border-radius:10px;padding:12px 15px;
+ background:var(--green);color:white;font-weight:bold;
+ cursor:pointer;
+}
+.gold{background:var(--gold);color:#173b30}
+.outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.full{width:100%;margin-top:12px}
+.page{display:none}
+.page.active{display:block}
+input,select{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid var(--border);border-radius:10px;
+ background:var(--card);color:var(--text);font-size:14px;
+}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.network{
+ background:var(--card);border:1px solid var(--border);
+ padding:13px 3px;text-align:center;border-radius:12px;
+ color:var(--text);font-size:12px;
+}
+.network.selected{border:2px solid var(--gold)}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:var(--card);border-top:1px solid var(--border);
+ padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+.nav button{
+ background:transparent;color:var(--muted);
+ padding:6px 3px;font-size:10px;flex:1;
+}
+.nav button.active{color:var(--green);font-weight:bold}
+.content-space{padding-bottom:90px}
+.item{
+ background:var(--card);padding:15px;border-radius:12px;
+ margin:10px 0;border:1px solid var(--border);
+}
+.muted{color:var(--muted);font-size:12px}
+.notice{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:12px;padding:14px;font-size:12px;
+ line-height:1.6;color:var(--muted);
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">SAURAYI <span>DATA & EARN</span></div>
+  <button class="gold" onclick="toggleTheme()">☀️ / 🌙</button>
+ </div>
+ <div class="greeting">Welcome to your account</div>
+ <h2 style="margin:7px 0">Hello, Customer 👋</h2>
+ <div class="balance">
+  <small>WALLET BALANCE</small>
+  <div class="amount">₦0.00</div>
+  <small>Available balance</small>
+ </div>
+</header>
+
+<div class="container content-space">
+
+<section id="home" class="page active">
+ <div class="section-title">Our Services</div>
+ <div class="grid">
+  <div class="card" onclick="showPage('data')">
+   <div class="service-icon">📶</div>
+   <h3>Buy Data</h3><p>Affordable data bundles</p>
+  </div>
+  <div class="card" onclick="showPage('airtime')">
+   <div class="service-icon">📱</div>
+   <h3>Buy Airtime</h3><p>Instant airtime top-up</p>
+  </div>
+  <div class="card" onclick="showPage('wallet')">
+   <div class="service-icon">👛</div>
+   <h3>My Wallet</h3><p>Manage your balance</p>
+  </div>
+  <div class="card" onclick="showPage('earn')">
+   <div class="service-icon">💰</div>
+   <h3>Earn Money</h3><p>Invite friends and earn</p>
+  </div>
+ </div>
+ <div class="section-title">Quick Information</div>
+ <div class="notice">
+  Welcome to SAURAYI DATA & EARN. Enjoy a simple and convenient
+  platform for data and airtime services.
+ </div>
+ <div class="section-title">Recent Transactions</div>
+ <div class="item muted">No transactions yet.</div>
+</section>
+
+<section id="data" class="page">
+ <div class="section-title">📶 Buy Data</div>
+ <p class="muted">Choose your mobile network.</p>
+ <div class="networks">
+  <button class="network selected" onclick="network(this,'MTN')">🟡<br>MTN</button>
+  <button class="network" onclick="network(this,'Airtel')">🔴<br>Airtel</button>
+  <button class="network" onclick="network(this,'Glo')">🟢<br>Glo</button>
+  <button class="network" onclick="network(this,'9mobile')">🟩<br>9mobile</button>
+ </div>
+ <div class="section-title">Data Details</div>
+ <input id="dataPhone" type="tel" placeholder="Phone number">
+ <select id="dataPlan">
+  <option value="">Select data plan</option>
+  <option>500MB</option><option>1GB</option>
+  <option>2GB</option><option>3GB</option>
+  <option>5GB</option><option>10GB</option>
+ </select>
+ <button class="full" onclick="notReady()">Continue</button>
+ <p class="muted">Live purchases will be enabled after supplier API and payment integration.</p>
+</section>
+
+<section id="airtime" class="page">
+ <div class="section-title">📱 Buy Airtime</div>
+ <p class="muted">Select your network.</p>
+ <select id="airNetwork">
+  <option>MTN</option><option>Airtel</option>
+  <option>Glo</option><option>9mobile</option>
+ </select>
+ <input id="airPhone" type="tel" placeholder="Phone number">
+ <input id="airAmount" type="number" placeholder="Amount in Naira">
+ <button class="full" onclick="notReady()">Continue</button>
+ <p class="muted">Real airtime purchases require a connected VTU supplier.</p>
+</section>
+
+<section id="wallet" class="page">
+ <div class="section-title">👛 My Wallet</div>
+ <div class="balance">
+  <small>AVAILABLE BALANCE</small>
+  <div class="amount">₦0.00</div>
+ </div>
+ <div class="item">
+  <h3>Fund Wallet</h3>
+  <p class="muted">Wallet funding will be available after payment gateway integration.</p>
+  <button class="full" onclick="notReady()">Fund Wallet</button>
+ </div>
+</section>
+
+<section id="earn" class="page">
+ <div class="section-title">💰 Earn Money</div>
+ <div class="item">
+  <h3>Referral Programme</h3>
+  <p class="muted">Invite friends to join SAURAYI DATA & EARN.</p>
+  <h2>My Referral Code</h2>
+  <p class="muted">Your personal referral code will appear after registration.</p>
+  <button class="full" onclick="notReady()">My Referrals</button>
+ </div>
+</section>
+
+<section id="transactions" class="page">
+ <div class="section-title">📋 Transactions</div>
+ <div class="item muted">Your transaction history will appear here.</div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-title">👤 My Profile</div>
+ <div class="item">
+  <h3>Customer Profile</h3>
+  <p class="muted">Your account information will appear here after registration.</p>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <div class="section-title">⚙️ Settings</div>
+ <div class="item">
+  <h3>Appearance</h3>
+  <p class="muted">Choose your preferred theme.</p>
+  <button onclick="setTheme('light')">☀️ Light Mode</button>
+  <button onclick="setTheme('dark')">🌙 Dark Mode</button>
+  <button class="outline" onclick="setTheme('system')">📱 System Default</button>
+ </div>
+ <div class="item">
+  <h3>About</h3>
+  <p class="muted">SAURAYI DATA & EARN</p>
+  <p class="muted">Your trusted data and airtime platform.</p>
+ </div>
+</section>
+
+</div>
+
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+ <button onclick="showPage('data',this)">📶<br>Data</button>
+ <button onclick="showPage('airtime',this)">📱<br>Airtime</button>
+ <button onclick="showPage('transactions',this)">📋<br>History</button>
+ <button onclick="showPage('profile',this)">👤<br>Profile</button>
+ <button onclick="showPage('settings',this)">⚙️<br>Settings</button>
+</nav>
+
+<script>
+let currentNetwork = 'MTN';
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else {
+  document.querySelectorAll('.nav button').forEach(b=>{
+   if(b.textContent.includes('Home') && id==='home') b.classList.add('active');
+  });
+ }
+ window.scrollTo(0,0);
+}
+
+function network(btn,name){
+ currentNetwork=name;
+ document.querySelectorAll('.network').forEach(n=>n.classList.remove('selected'));
+ btn.classList.add('selected');
+}
+
+function setTheme(theme){
+ if(theme==='system'){
+  document.body.classList.toggle('dark',window.matchMedia('(prefers-color-scheme: dark)').matches);
+  localStorage.removeItem('saurayiTheme');
+ }else{
+  document.body.classList.toggle('dark',theme==='dark');
+  localStorage.setItem('saurayiTheme',theme);
+ }
+}
+
+function toggleTheme(){
+ setTheme(document.body.classList.contains('dark')?'light':'dark');
+}
+
+function notReady(){
+ alert('This service is not active yet. Payment and supplier integration are required before live transactions.');
+}
+
+const savedTheme=localStorage.getItem('saurayiTheme');
+if(savedTheme) setTheme(savedTheme);
+else setTheme('system');
+</script>
+</body>
+</html>
