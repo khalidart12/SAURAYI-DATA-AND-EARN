@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,9 +98,9 @@ nav button span{display:block;font-size:20px;margin-bottom:4px}
 
  <h3 style="margin-top:25px">Our Services</h3>
  <div class="grid">
-  <button class="service" onclick="serviceMessage('Data purchase')"><span class="icon">📶</span><b>Buy Data</b></button>
-  <button class="service" onclick="serviceMessage('Airtime purchase')"><span class="icon">📱</span><b>Buy Airtime</b></button>
-  <button class="service" onclick="serviceMessage('Wallet funding')"><span class="icon">👛</span><b>My Wallet</b></button>
+  <button class="service" onclick="showPage('data')"><span class="icon">📶</span><b>Buy Data</b></button>
+  <button class="service" onclick="showPage('airtime')"><span class="icon">📱</span><b>Buy Airtime</b></button>
+  <button class="service" onclick="showPage('wallet')"><span class="icon">👛</span><b>My Wallet</b></button>
   <button class="service" onclick="showPage('earn')"><span class="icon">💰</span><b>Earn Money</b></button>
   <button class="service" onclick="showPage('transactions')"><span class="icon">📋</span><b>Transactions</b></button>
   <button class="service" onclick="showPage('profile')"><span class="icon">👤</span><b>My Profile</b></button>
@@ -118,6 +119,79 @@ nav button span{display:block;font-size:20px;margin-bottom:4px}
   <p class="muted">Invite friends using your personal referral code.</p>
   <h3 id="myReferral">Loading referral code...</h3>
   <button class="primary" onclick="copyReferral()">Copy Referral Code</button>
+  <p class="muted">Share your code with friends. Referral rewards are subject to the platform's verified referral rules.</p>
+ </div>
+ <div class="card">
+  <h3>Referral Rewards</h3>
+  <div class="rowline"><span>1 successful referral</span><b>₦10 total</b></div>
+  <div class="rowline"><span>2 successful referrals</span><b>₦25 total</b></div>
+  <p class="muted">These are the stated reward levels, not a confirmed wallet credit. Rewards will only be credited when the referral system and eligibility checks are activated.</p>
+ </div>
+ <div class="card">
+  <h3>People You Invited</h3>
+  <p class="muted">Your referral list will appear here when the referral records are available.</p>
+  <div id="referralList">Loading referral list...</div>
+ </div>
+</section>
+
+
+<section id="wallet" class="hidden">
+ <div class="card">
+  <h2>👛 My Wallet</h2>
+  <p class="muted">Your current available balance</p>
+  <h2 id="walletBalance">₦0.00</h2>
+  <div class="notice">Wallet deposits and automatic funding are not active yet. Please do not transfer money to an account number until an official payment method is added inside this app.</div>
+ </div>
+ <div class="card">
+  <h3>Wallet Activity</h3>
+  <p class="muted">Your wallet transactions will be shown in Transaction History.</p>
+  <button class="outline" style="width:100%" onclick="showPage('transactions')">View Transactions</button>
+ </div>
+</section>
+
+<section id="data" class="hidden">
+ <div class="card">
+  <h2>📶 Buy Data</h2>
+  <label>Network</label>
+  <select id="dataNetwork" class="field-select">
+   <option value="MTN">MTN</option><option value="Airtel">Airtel</option><option value="Glo">Glo</option><option value="9mobile">9mobile</option>
+  </select>
+  <label>Phone Number</label>
+  <input id="dataPhone" type="tel" placeholder="08012345678">
+  <label>Data Plan</label>
+  <select id="dataPlan" class="field-select">
+   <option value="">Select a data plan</option>
+   <option value="500MB">500MB</option><option value="1GB">1GB</option><option value="2GB">2GB</option><option value="5GB">5GB</option>
+  </select>
+  <div class="notice">Data purchase is not activated yet. No payment will be taken from this form. A secure VTU supplier connection is required before orders can be processed.</div>
+  <button class="primary" type="button" onclick="showIntegrationNotice('Data purchase')">Continue</button>
+ </div>
+</section>
+
+<section id="airtime" class="hidden">
+ <div class="card">
+  <h2>📱 Buy Airtime</h2>
+  <label>Network</label>
+  <select id="airtimeNetwork" class="field-select">
+   <option value="MTN">MTN</option><option value="Airtel">Airtel</option><option value="Glo">Glo</option><option value="9mobile">9mobile</option>
+  </select>
+  <label>Phone Number</label>
+  <input id="airtimePhone" type="tel" placeholder="08012345678">
+  <label>Amount (₦)</label>
+  <input id="airtimeAmount" type="number" min="50" placeholder="Enter amount">
+  <div class="notice">Airtime purchase is not activated yet. No payment will be taken from this form. A secure VTU supplier connection is required before orders can be processed.</div>
+  <button class="primary" type="button" onclick="showIntegrationNotice('Airtime purchase')">Continue</button>
+ </div>
+</section>
+
+<section id="support" class="hidden">
+ <div class="card">
+  <h2>🎧 Customer Service</h2>
+  <p class="muted">Contact our support team for help with your account.</p>
+  <div class="rowline"><span>Phone support</span><b>08104546675</b></div>
+  <p><a href="tel:08104546675">Call Customer Service</a></p>
+  <div class="rowline"><span>WhatsApp Updates</span><b>Official Channel</b></div>
+  <p><a href="https://whatsapp.com/channel/0029Vb974kM0bIdpKmTRRn3s" target="_blank" rel="noopener">Join our WhatsApp Channel</a></p>
  </div>
 </section>
 
@@ -150,6 +224,8 @@ nav button span{display:block;font-size:20px;margin-bottom:4px}
  </div>
  <div class="card">
   <h3>Account</h3>
+  <button class="outline" style="width:100%;margin-bottom:10px" onclick="showPage('profile')">My Profile</button>
+  <button class="outline" style="width:100%;margin-bottom:10px" onclick="showPage('support')">Customer Service</button>
   <button class="outline" style="width:100%" onclick="logout()">Logout</button>
  </div>
  <div class="notice">SAURAYI DATA & EARN. Your trusted data and airtime platform.</div>
@@ -159,16 +235,19 @@ nav button span{display:block;font-size:20px;margin-bottom:4px}
 
 <nav id="navigation" class="hidden">
  <button onclick="showPage('dashboard')"><span>🏠</span>Home</button>
- <button onclick="serviceMessage('Data purchase')"><span>📶</span>Data</button>
- <button onclick="serviceMessage('Airtime purchase')"><span>📱</span>Airtime</button>
- <button onclick="showPage('transactions')"><span>📋</span>History</button>
- <button onclick="showPage('settings')"><span>⚙️</span>Settings</button>
+ <button onclick="showPage('data')"><span>📶</span>Data</button>
+ <button onclick="showPage('airtime')"><span>📱</span>Airtime</button>
+ <button onclick="showPage('earn')"><span>💰</span>Earn</button>
+ <button onclick="showPage('settings')"><span>⚙️</span>More</button>
 </nav>
 
 <script>
 const SUPABASE_URL = "https://wjxfdcduxndijpxpldcj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zunetxpiODf1-i_HuQLzJw_lONmSVvg";
+const SUPABASE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
 
+if (!SUPABASE_KEY || SUPABASE_KEY === "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE") {
+ console.warn("Add your Supabase publishable key in SUPABASE_KEY before using authentication.");
+}
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let mode = "login";
@@ -274,14 +353,66 @@ async function loadDashboard(user){
 }
 
 function showPage(id){
- ["dashboard","earn","transactions","profile","settings"].forEach(page=>{
-  document.getElementById(page).classList.toggle("hidden",page!==id);
+ ["dashboard","earn","wallet","data","airtime","support","transactions","profile","settings"].forEach(page=>{
+  const section=document.getElementById(page);
+  if(section) section.classList.toggle("hidden",page!==id);
  });
  window.scrollTo(0,0);
 }
 
-function serviceMessage(name){
- alert(name+" will be activated after secure payment and VTU supplier integration.");
+function showIntegrationNotice(name){
+ alert(name+" is not active yet. No money has been charged. The secure VTU supplier API must be connected first.");
+}
+
+async function loadReferralList(myCode){
+ const target=document.getElementById("referralList");
+ if(!currentUser || !myCode){target.textContent="Referral code is not available yet.";return;}
+ target.textContent="Referral records are being checked...";
+ try{
+  const {data,error}=await db.from("profiles")
+   .select("full_name,created_at")
+   .eq("referred_by",myCode)
+   .order("created_at",{ascending:false});
+  if(error) throw error;
+  if(!data || data.length===0){target.textContent="No referred users found yet.";return;}
+  target.innerHTML="";
+  data.forEach((person,index)=>{
+   const item=document.createElement("div");
+   item.className="rowline";
+   const name=document.createElement("span");
+   name.textContent=person.full_name || "New member";
+   const label=document.createElement("b");
+   label.textContent="Referral "+(index+1);
+   item.append(name,label);
+   target.appendChild(item);
+  });
+ }catch(err){
+  target.textContent="Referral list is not available yet. Please check that the profiles table has a referred_by field and that its access policy allows this list.";
+ }
+}
+
+async function loadTransactions(){
+ const target=document.getElementById("transactionList");
+ if(!currentUser) return;
+ try{
+  const {data,error}=await db.from("transactions").select("*")
+   .eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+  if(error) throw error;
+  if(!data || data.length===0){target.textContent="No transactions yet.";return;}
+  target.innerHTML="";
+  data.forEach(tx=>{
+   const item=document.createElement("div");
+   item.className="rowline";
+   const desc=document.createElement("span");
+   desc.textContent=tx.description || tx.type || "Transaction";
+   const amount=document.createElement("b");
+   amount.textContent="₦"+Number(tx.amount||0).toLocaleString("en-NG");
+   item.append(desc,amount);
+   target.appendChild(item);
+  });
+ }catch(err){
+  target.textContent="Transaction history is not available yet. Please check the transactions table columns and access policy.";
+ }
 }
 
 function copyReferral(){
